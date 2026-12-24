@@ -32,8 +32,11 @@ for films. If you do not have Playwright yet:
 npm i -g playwright && playwright install chromium
 ```
 
-If your project already has its own copy, add `--playwright .` to the commands. The tool never loads one from the current
-folder unasked, because that folder may hold somebody else's code.
+If one of your projects already has it, add `--playwright path/to/that/project` to a command. Left alone, the tool loads
+Playwright only from npm's global folder or its own, because a copy found anywhere else may be somebody else's code. It
+draws with the network switched off, and refuses a page that asks for anything from outside.
+
+So far it has been run on Linux only. Windows and macOS are untested.
 
 ## Ask for something
 
@@ -82,8 +85,13 @@ You do not need an agent. The library is one file with no dependencies.
 
 ## Run the checks
 
-`node tests/run.mjs` draws every piece in the library, films each example twice to see that the same second always gives
-the same picture, and runs each command of the tool. It needs Node 20.11 or newer and takes about 20 seconds.
+```bash
+npm i --no-save playwright && npx playwright install chromium
+node tests/run.mjs
+```
+
+This draws every piece in the library, films each example twice to see that the same second always gives the same picture,
+and tries to break each command of the tool. It needs Node 20.11 or newer and ffmpeg, and takes about half a minute.
 
 ## What it cannot do yet
 

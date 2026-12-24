@@ -402,7 +402,8 @@
       .replace(/&(?!#?\w+;)/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/"/g, '&quot;');
-  function letters(txt, o) {
+  function letters(txt, o = {}) {
+    txt = String(txt);
     const {
       x = 0,
       y = 0,

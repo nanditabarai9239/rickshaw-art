@@ -73,8 +73,9 @@ node $SKILL/scripts/rk.mjs pack  my-site/index.html site.html
 ```
 
 The tool stops if the page has a script error, a missing file or an outside request. If it says Playwright is missing,
-it prints the command that installs it; ask before you install anything. `still` also names any painted word that runs into
-the frame or off the picture.
+it prints the command that installs it; ask before you install anything. If one of the person's own projects has it, add
+`--playwright path/to/that/project` instead. `still` also names any painted word that runs into the frame or off the
+picture.
 
 ## Look for these before you hand it over
 

@@ -1,13 +1,13 @@
 {
   "name": "rickshaw-art",
   "owner": { "name": "Nandita Barai", "url": "https://github.com/nanditabarai9239" },
-  "metadata": { "description": "Bangladeshi rickshaw painting, drawn in code", "version": "0.1.0" },
+  "metadata": { "description": "Bangladeshi rickshaw painting, drawn in code", "version": "0.1.1" },
   "plugins": [
     {
       "name": "rickshaw-art",
       "source": "./",
       "description": "Draws posters, cards, web pages and short animated films in the style of Bangladeshi rickshaw painting.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": { "name": "Nandita Barai" },
       "category": "design",
       "keywords": ["rickshaw-art", "bangladesh", "svg", "animation", "folk-art"]

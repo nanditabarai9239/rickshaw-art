@@ -19,6 +19,7 @@ the words people need to read sit on flat colour next to the art, never on top o
 
 Put the drawing code in `<script data-draw>`. `rk.mjs pack` runs it once, saves the finished art inside the page and
 removes the script, so the result is one file that works with scripts turned off. It is about 2.5 MB, mostly the two
-fonts; ask before you trim them.
+fonts; ask before you trim them. Styles, scripts, fonts and pictures go into the file. Video and sound do not, and
+`pack` names each one it left out.
 
 Then run `rk.mjs check`, and look at the page at 390 and 1280 pixels wide.

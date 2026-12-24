@@ -1,6 +1,6 @@
 /* node build.mjs writes bakery.html: the library runs in Node here, so the page ships with its art already drawn. */
-import fs from 'node:fs'; import vm from 'node:vm';
-process.chdir(import.meta.dirname); vm.runInThisContext(fs.readFileSync('../../lib/rickshaw.js','utf8'));
+import fs from 'node:fs'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
+process.chdir(fileURLToPath(new URL('.', import.meta.url))); vm.runInThisContext(fs.readFileSync('../../lib/rickshaw.js','utf8'));
 const { C, at, rot, n } = Rk;
 const svg = (w,h,s,cls,label,extra='') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true" focusable="false"'} ${extra}>${s}</svg>`;
 /* breads */
