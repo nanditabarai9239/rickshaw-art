@@ -1,0 +1,29 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><title>Royal Tea poster</title><link rel="stylesheet" href="../lib/fonts.css"><body style="margin:0;background:#0b1030"><script src="../lib/rickshaw.js"></script><script>
+const {C,at,rot,n}=Rk; const W=1200,H=1600; let s=Rk.defs+`<clipPath id="in"><rect x="62" y="62" width="${W-124}" height="${H-124}" rx="26"/></clipPath>`;
+let f=`<rect width="${W}" height="${H}" fill="${C.red}"/>`;
+/* border: roses, leaves and studs on red */
+const slot=(x,y,a,i)=>i%2?rot(Rk.leaf(44,12,{base:C.leaf}),a+90,x-22*Math.cos(a*Math.PI/180),y-22*Math.sin(a*Math.PI/180)):at(Rk.rosette(23,8,[C.gold,C.pink,C.cream][(i/2)%3],C.cream,[C.deep,C.deep,C.blue][(i/2)%3]),x,y);
+for(let i=0;i<=22;i++){const x=32+i*(W-64)/22; f+=slot(x,32,0,i)+slot(x,H-32,0,i);} for(let i=1;i<30;i++){const y=32+i*(H-64)/30; f+=slot(32,y,90,i)+slot(W-32,y,90,i);}
+/* sky of rays and a combed sun */
+let g=at(Rk.rays(1300,26,C.teal,'#0b7c86'),600,800);
+const sun=Rk.sym([0,-455],[[251,-455,455,-251,455,0],[455,251,251,455,0,455]],80);
+g+=at(Rk.scallopEdge(sun,64,24,[C.cream])+Rk.fillp(sun.d,C.red)+Rk.comb(sun,{to:[0,0],step:1.6,depth:.33,gap:.12,fill:C.lemon,seed:3}),600,830);
+/* water, lotuses */
+const wave=(y,c,c2)=>{let d=`M0 ${y}`;for(let x=0;x<W;x+=100)d+=`q25 -26 50 0t50 0`;const pts=Array.from({length:120},(_,j)=>[j*W/119,y+4+9*Math.sin(j*.9)]);return `<path d="${d}V${H}H0Z" fill="${c}"/>`+Rk.comb({pts},{to:m=>[m[0]+30,m[1]+90],until:.99,step:1,depth:.6,fill:c2,seed:5,bend:.2});};
+g+=wave(1190,C.blue,C.sky);
+[[392,1316,92],[808,1316,92]].forEach(([x,y,r])=>g+=at(Rk.lotus(r),x,y));
+g+=wave(1318,'#143f94',C.sky);
+/* tiger with tea */
+g+=at(Rk.tiger(),600,790,1.38);
+g+=at(Rk.glass(),600,1236,1.28);
+g+=at(rot(Rk.paw(),76),505,1262,1.12)+at(rot(Rk.paw(),76),695,1262,1.12,true);
+/* lettering */
+g+=Rk.letters('রয়েল চা',{x:600,y:348,size:290,font:'RkAtma',top:C.red,bot:C.gold,edge:C.cream,shade:C.ink,ew:.065,sx:.045,sy:.06,w:1100});
+g+=`<path d="M62 1392H1138V1538H62Z" fill="${C.red}"/>`+Rk.cord('M62 1392H1138',7);
+g+=Rk.letters('Royal Tea',{x:600,y:1496,size:120,font:'RkAtma',top:C.leaf,bot:C.lemon,edge:C.cream,shade:C.ink,ew:.07});
+g+=[-1,1].map(q=>at(Rk.rose(50,{base:C.pink,tip:C.cream}),600+q*425,1466)+rot(Rk.leaf(70,18),q*-78,600+q*372,1470)+rot(Rk.leaf(56,15),q*100,600+q*470,1470)).join('');
+/* birds on the board */
+g+=at(Rk.bird('parrot',{wing:-6}),62,1156,.92)+at(Rk.bird('parrot',{wing:-6}),1138,1156,.92,true);
+s+=f+`<g clip-path="url(#in)">${g}</g>`+`<rect x="62" y="62" width="${W-124}" height="${H-124}" rx="26" fill="none" stroke="${C.ink}" stroke-width="12"/>`+Rk.cord(`M88 62H${W-88}Q${W-62} 62 ${W-62} 88V${H-88}Q${W-62} ${H-62} ${W-88} ${H-62}H88Q62 ${H-62} 62 ${H-88}V88Q62 62 88 62Z`,6);
+document.body.innerHTML+=`<svg id="art" style="display:block" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rickshaw-art poster: a Bengal tiger holding a glass of milk tea">${s}</svg>`;
+</script></body></html>

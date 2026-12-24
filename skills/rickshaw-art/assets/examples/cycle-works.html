@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Punctures, brakes, chains and full rebuilds for bicycles and rickshaws, done while you wait.">
+<title>Shapla Cycle Works</title>
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+:root{--teal:#0c6f73;--deep:#07343a;--night:#131a45;--red:#b81824;--lemon:#ffe04d;--cream:#fff3d6;--ink:#160d1c;--display:RkAtma,cursive;--body:RkAnek,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--teal);color:var(--cream);font:400 1.1875rem/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;overflow-wrap:break-word;text-wrap:balance}p,ul{margin:0;padding:0}svg{display:block}
+a:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--cream)}.wrap{max-width:74rem;margin-inline:auto;padding-inline:1.5rem}
+.hero{text-align:center;padding-bottom:4rem}.plate{display:flex;justify-content:center;overflow:clip}.plate svg{flex:none;width:clamp(50rem,100%,104rem);height:auto}
+h1{font-size:clamp(2.35rem,4.8vw,4.2rem);line-height:1.06;margin-top:1.25rem}.hero p{font-size:1.375rem;margin-top:.5rem}
+.btn{display:inline-flex;align-items:center;min-height:3.125rem;margin-top:1.5rem;padding:0 1.5rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--lemon);color:var(--ink);font-weight:700;text-decoration:none}.btn:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.jobs{background:var(--night);padding-block:4.5rem 5rem}.jobs h2{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.08;max-width:18ch}
+.list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:3rem}.list svg{width:100%;max-width:15rem;height:auto;margin-inline:auto}.list h3{font-size:1.7rem;color:var(--lemon);margin-top:1rem;line-height:1.15}.list li{text-align:center}
+.find{background:var(--red);border-top:8px solid var(--cream);padding-block:4rem}.find .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3rem;align-items:center}.find h2{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.05}.find p{margin-top:1rem;font-size:1.3rem;max-width:32ch}.find svg{width:min(100%,24rem);height:auto;margin-inline:auto}
+footer{background:var(--deep);padding:1.5rem;text-align:center;font-size:1rem}
+@media (max-width:52rem){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.find .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero"><div class="plate"><svg id="plate" viewBox="0 0 1640 640" role="img" aria-label="A painted bicycle with flowers in its wheels, a parrot riding on the saddle"></svg></div>
+    <div class="wrap"><h1>Ride in wobbling, ride out singing</h1><p>Bicycle and rickshaw repairs, done while you drink your tea.</p><a class="btn" href="#jobs">See what we fix</a></div></section>
+  <section class="jobs" id="jobs"><div class="wrap"><h2>Four things break. We fix all four.</h2><ul class="list">
+    <li><svg id="j1" viewBox="-150 -150 300 300" aria-hidden="true"></svg><h3>Punctures</h3><p>Patched, tested in water, back on.</p></li>
+    <li><svg id="j2" viewBox="-150 -150 300 300" aria-hidden="true"></svg><h3>Chains</h3><p>Cleaned, oiled, or replaced.</p></li>
+    <li><svg id="j3" viewBox="-150 -150 300 300" aria-hidden="true"></svg><h3>Bells</h3><p>If it does not ring, you do not ride.</p></li>
+    <li><svg id="j4" viewBox="-150 -150 300 300" aria-hidden="true"></svg><h3>Bent wheels</h3><p>Trued spoke by spoke.</p></li></ul></div></section>
+  <section class="find"><div class="wrap"><div><h2>Under the big banyan, Station Road</h2><p>Every day from eight until dark. Listen for the hammering.</p></div><svg id="tea" viewBox="-190 -210 380 420" role="img" aria-label="A glass of milk tea between two lotuses"></svg></div></section>
+</main>
+<footer>Shapla Cycle Works is a made-up shop for this sample.</footer>
+<script src="../lib/rickshaw.js"></script>
+<script data-draw>
+const { C, at, rot, both, line, dot, fillp, sym, comb, n } = Rk, P = (a, b) => `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, tube = (d, c, w) => line(d, C.ink, w + 9) + line(d, c, w) + line(d, C.cream, w * .16, 'opacity=".8"');
+const wheel = (r) => { let s = `<circle r="${r}" fill="none" stroke="${C.ink}" stroke-width="22"/><circle r="${r - 15}" fill="none" stroke="#c9ced8" stroke-width="8"/>`; for (let i = 0; i < 28; i++) s += rot(line(`M0 0V${-(r - 15)}`, '#eef1f5', 2.4), i * 360 / 28); for (let i = 0; i < 7; i++) s += rot(at(Rk.petal(r * .4, r * .12, [C.pink, C.gold][i % 2], C.cream, C.deep), 0, -r * .36), i * 360 / 7); return s + Rk.rosette(r * .32, 9, C.red, C.lemon, C.deep); };
+let s = Rk.defs + `<rect width="1640" height="640" fill="#0c6f73"/>` + at(Rk.rays(1100, 34, '#0c6f73', '#118085'), 820, 330) + at(Rk.sun(262), 820, 312) + Rk.band(0, 1640, 566, 640, C.dark, C.leaf, { up: true, depth: 60 });
+const A = [560, 430], B = [1080, 430], S = [735, 215], H = [990, 215], K = [790, 430];
+s += at(wheel(150), ...A) + at(wheel(150), ...B);
+s += tube(P(A, S), C.blue, 16) + tube(P(A, K), C.blue, 16) + tube(P(S, K), C.blue, 18) + tube(P([741, 236], [994, 236]), C.blue, 18) + tube(P(K, [998, 262]), C.blue, 18) + tube(`M984 168L1004 270Q1014 350 1080 430`, C.gold, 15);
+s += tube('M984 168Q1010 128 1072 150Q1100 166 1080 192', C.ink, 9) + at(Rk.jhumka(0), 1010, 128, 1.5);
+s += line(`M790 398H566M790 462H566`, C.ink, 6) + at(Rk.rosette(40, 12, '#c9ced8', '#fff', C.ink, C.red), ...K) + dot(...A, 20, C.ink) + dot(...A, 13, '#c9ced8') + tube('M790 430L826 504', '#c9ced8', 9) + line('M804 508H852', C.ink, 14);
+s += tube('M735 215L728 178', '#c9ced8', 10) + `<path d="M664 158Q700 140 800 160Q812 170 790 178Q730 176 706 194Q668 196 664 158Z" fill="${C.plum}" stroke="${C.ink}" stroke-width="5"/>`;
+s += at(Rk.bird('parrot'), 628, -20, .66) + at(Rk.lotus(105), 200, 560) + at(Rk.lotus(105), 1440, 560) + at(Rk.palm(410), 330, 590) + at(Rk.palm(410), 1320, 590, 1, true) + at(Rk.cloud(), 130, 130, .8) + at(Rk.cloud(), 1500, 130, .8, true);
+document.getElementById('plate').innerHTML = s;
+const put = (id, g, o) => (document.getElementById(id).innerHTML = Rk.medallion(138, g, o));
+const patch = sym([0, -34], [[40, -34, 58, -18, 58, 0], [58, 22, 38, 34, 0, 34]]);
+put('j1', `<circle r="66" fill="none" stroke="${C.ink}" stroke-width="42"/><circle r="66" fill="none" stroke="#4b4f63" stroke-width="30"/>` + at(rot(fillp(patch.d, C.red, `stroke="${C.cream}" stroke-width="5"`) + comb(patch, { to: [0, 0], step: 1.6, depth: .5, fill: C.lemon }), -18), 0, 64), { band: C.red, ground: C.teal });
+put('j2', [-2, -1, 0, 1, 2].map((i) => at(`<rect x="-31" y="-15" width="62" height="30" rx="15" fill="${i % 2 ? C.gold : '#c9ced8'}" stroke="${C.ink}" stroke-width="5"/>` + dot(-16, 0, 6, C.ink) + dot(16, 0, 6, C.ink), i * 37, i % 2 ? 9 : -9)).join(''), { band: C.blue, ground: C.plum });
+const bell = sym([0, -62], [[58, -62, 76, -10, 78, 22], [60, 34, 30, 36, 0, 36]], 30);
+put('j3', fillp(bell.d, C.gold) + comb(bell, { to: [0, 10], from: .04, until: .44, step: 1.4, depth: .5, fill: '#b8631f' }) + comb(bell, { to: [0, 10], from: .56, until: .96, step: 1.4, depth: .5, fill: C.lemon }) + line(bell.d, C.ink, 5) + dot(0, -68, 11, C.ink) + dot(0, -68, 7, C.lemon) + `<rect x="-44" y="42" width="88" height="16" rx="8" fill="#c9ced8" stroke="${C.ink}" stroke-width="5"/>`, { band: C.leaf, ground: C.red });
+put('j4', at(wheel(78), 0, 0, 1), { band: C.gold, ground: C.night });
+document.getElementById('tea').innerHTML = both(at(Rk.lotus(88), -100, 150)) + at(Rk.glass(), 0, 10, 1.6);
+</script>
+</body>
+</html>

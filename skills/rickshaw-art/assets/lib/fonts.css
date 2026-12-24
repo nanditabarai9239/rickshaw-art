@@ -1,0 +1,3 @@
+/* Atma Bold for painted lettering, Anek Bangla for reading text. Both cover Bengali and Latin (SIL Open Font License). */
+@font-face { font-family: RkAtma; src: url(fonts/Atma-Bold.ttf); font-display: block; }
+@font-face { font-family: RkAnek; src: url(fonts/AnekBangla.ttf); font-weight: 100 800; font-stretch: 75% 125%; font-display: block; }

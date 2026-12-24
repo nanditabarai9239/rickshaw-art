@@ -1,0 +1,11 @@
+{
+  "name": "rickshaw-art",
+  "displayName": "Rickshaw Art",
+  "description": "Draws posters, cards, web pages and short animated films in the style of Bangladeshi rickshaw painting, entirely in code.",
+  "version": "0.1.0",
+  "author": { "name": "Md Arifuzzaman", "url": "https://github.com/arif481" },
+  "homepage": "https://github.com/nanditabarai9239/rickshaw-art",
+  "repository": "https://github.com/nanditabarai9239/rickshaw-art",
+  "license": "MIT",
+  "keywords": ["rickshaw-art", "bangladesh", "svg", "animation", "illustration", "bengali", "folk-art"]
+}

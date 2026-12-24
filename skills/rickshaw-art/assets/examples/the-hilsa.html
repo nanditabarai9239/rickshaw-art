@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn"><meta charset="utf-8"><title>The fish that saved him the trouble</title><link rel="stylesheet" href="../lib/fonts.css"><style>html,body{margin:0;background:#131a45}svg{display:block}</style><body><script src="../lib/rickshaw.js"></script><script>
+/* 9 s. A fisherman waits all day at the front of the boat; a hilsa jumps in behind his back. */
+window.SECONDS = 9;
+const { C, at, rot, n, seg, mix, key, ease, blink } = Rk, W = 1080, H = 1350, $ = (id) => document.getElementById(id);
+const move = (id, x, y, a = 0, k = 1) => { $(id).style.display = k > 0 ? '' : 'none'; $(id).setAttribute('transform', `translate(${n(x)} ${n(y)}) rotate(${n(a)}) scale(${Math.max(.001, k).toFixed(3)})`); };
+const LEAP = 3.3, LAND = 4.7, drops = Array.from({ length: 22 }, (_, i) => { const r = Rk.rnd(i * 97 + 11); r(); return { a: -Math.PI * (.12 + .76 * r()), v: 260 + r() * 420, s: 8 + r() * 13 }; });
+document.body.insertAdjacentHTML('beforeend', `<svg id="art" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${Rk.defs}
+<rect width="${W}" height="${H}" fill="${C.gold}"/>${at(Rk.rays(1300, 30, C.gold, '#ffc53d'), 540, 640)}
+<g id="sun">${Rk.sun(270, { base: C.red, lite: C.lemon })}</g><g id="c1">${at(Rk.cloud(), 0, 0, 1)}</g><g id="c2">${at(Rk.cloud(), 0, 0, .8)}</g>
+${Rk.band(-60, 1140, 830, 1400, C.green, C.lemon, { depth: 44 })}${at(Rk.palm(300), 90, 850)}${at(Rk.palm(240), 985, 850, 1, true)}
+<g id="w1">${Rk.band(-200, 1280, 885, 1400, C.teal, '#8fe0dc')}</g>
+<g id="behind"></g><g id="crew"><g id="man"></g><g id="inboat"></g>${Rk.boat({ base: C.red })}</g>
+<g id="front"></g><g id="w2">${Rk.band(-200, 1280, 1165, 1400, C.blue, C.sky)}</g><g id="w3">${Rk.band(-200, 1280, 1262, 1400, '#143f94', C.sky, { phase: 2 })}</g>
+<path id="string" fill="none" stroke="${C.ink}" stroke-width="3"/><g id="float">${Rk.dot(0, 0, 15, C.ink) + Rk.dot(0, 0, 12, C.red) + `<path d="M-12 0A12 12 0 0 0 12 0Z" fill="${C.cream}"/>`}</g><g id="drops"></g>
+<g id="title">${Rk.letters('ইলিশ!', { size: 250, y: 80, top: C.red, bot: C.orange, ew: .07 })}</g></svg>`);
+const rod = Rk.line('M-10 60L60 -300', C.ink, 13) + Rk.line('M-10 60L60 -300', '#a8622a', 7);
+window.draw = (t) => {
+  const land = seg(t, LAND, LAND + 1.6), rock = Math.sin(t * 1.7) * 1.2 + Math.sin((t - LAND) * 9) * 5 * (t > LAND ? Math.pow(1 - land, 2) : 0), bob = Math.sin(t * 1.9) * 6 + (t > LAND ? Math.sin(Math.min(1, (t - LAND) * 2.2) * 3.14) * 26 : 0);
+  move('sun', 540, 560, t * 3, 1); move('c1', 220 + t * 9, 190); move('c2', 850 - t * 7, 300);
+  ['w1', 'w2', 'w3'].forEach((id, i) => move(id, Math.sin(t * (1.1 + i * .3) + i) * 24, Math.sin(t * 1.4 + i * 2) * 5));
+  move('crew', 540, 1080 + bob, rock);
+  /* the fish: up out of the river on his blind side, over his head, into the boat */
+  const u = seg(t, LEAP, LAND), fx = mix(70, 800, u), fy = mix(1180, 985, u) - Math.sin(u * 3.14) * 800, vx = 730, vy = -195 - Math.cos(u * 3.14) * 3.14 * 800, fa = Math.atan2(vy, vx) * 57.3;
+  const fish = (b) => Rk.fish({ bend: b }), air = t > LEAP && t < LAND;
+  $('behind').innerHTML = air && u < .12 ? rot(fish(0), fa, fx, fy) : ''; $('front').innerHTML = air && u >= .12 ? rot(fish(Math.sin(t * 16) * .5), fa, fx, fy) : '';
+  const calm = 1 - seg(t, LAND + .6, LAND + 3.4) * .75; $('inboat').innerHTML = t >= LAND ? rot(fish(Math.sin((t - LAND) * 13) * .9 * calm), -58 + Math.sin((t - LAND) * 6.5) * 14 * calm, 265, -78 - Math.abs(Math.sin((t - LAND) * 6.5)) * 34 * calm, .92) : '';
+  /* he looks at the float, then at whatever is flying over him */
+  const hx = 455, hy = 610, see = seg(t, LEAP + .32, LEAP + .5), tx = t < LAND ? fx : 805, ty = t < LAND ? fy : 1000, dx = Math.max(-1, Math.min(1, (tx - hx) / 320)), dy = Math.max(-1, Math.min(1, (ty - hy) / 320)), joy = seg(t, LAND + .65, LAND + 1.1);
+  $('man').innerHTML = at(Rk.figure('boy', { id: 'm', kurta: C.leaf, kurtaLite: C.lemon, kurtaDark: C.dark, trim: C.red, skin: 'brown', tilt: key(t, [0, 4], [2.4, 7], [2.7, 0], [LEAP + .4, 0], [LEAP + .8, -7], [LAND, 7], [6, 7]) + Math.sin(t * 5) * 2 * joy,
+    face: { open: key(t, [0, .62], [2.2, .5], [2.5, 1], [3, .7], [LEAP + .3, .7], [LEAP + .5, 1.15], [LAND + .7, 1.15], [LAND + 1.1, .95]) * blink(t, 1, 1.9, 7.2), look: [mix(.75, dx, see), mix(.9, dy, see)], smile: key(t, [0, -.45], [2.4, -.5], [2.6, .1], [3.1, -.5], [LEAP + .5, .1], [LAND + .7, .1], [LAND + 1.1, 1]), oh: key(t, [LEAP + .3, 0], [LEAP + .55, 1], [LAND + .65, 1], [LAND + .85, 0]), mouth: key(t, [LEAP + .3, 0], [LEAP + .55, .6], [LAND + .8, .5], [LAND + 1.1, .85]), raise: key(t, [LEAP + .3, 0], [LEAP + .5, 1.2], [LAND + 1.4, .5]), worry: key(t, [0, .5], [LEAP, .6], [LEAP + .5, 0]), turn: mix(.6, dx, see), blush: joy, happy: joy * .6, spark: joy > .5 },
+    left: joy < .02 ? 'down' : { hand: [mix(-172, -262, ease.pop(joy)), mix(650, 40, ease.pop(joy)) + Math.sin(t * 9) * 8], elbow: [mix(-186, -232, joy), mix(430, 300, joy)], spread: 1, angle: mix(90, -84, joy) + Math.sin(t * 9) * 8 },
+    right: { hand: [190, 330 + Math.sin(t * 1.9) * 3], elbow: [214, 452], hold: rod, angle: 16 } }), hx - 540, hy - 1080 + 8, .82);
+  const nib = t > 2.4 && t < 3 ? Math.sin(t * 40) * 9 : 0, fl = [968, 1190 + Math.sin(t * 2.3) * 7 + nib]; move('float', fl[0], fl[1]);
+  const a = (rock * Math.PI) / 180, rx = 186, ry = -414; $('string').setAttribute('d', `M${n(540 + rx * Math.cos(a) - ry * Math.sin(a))} ${n(1080 + bob + rx * Math.sin(a) + ry * Math.cos(a))}Q900 ${n(760 + nib)} ${fl[0]} ${n(fl[1] - 12)}`);
+  const sp = (t0, x, y, k) => { const q = t - t0; return q <= 0 || q > 1.1 ? '' : drops.map((d) => { const px = x + Math.cos(d.a) * d.v * q * k, py = y + Math.sin(d.a) * d.v * 1.7 * q * k + 900 * q * q; return rot(`<path d="M0 -1.5C1 -.4 1 .7 0 .8C-1 .7 -1 -.4 0 -1.5Z" fill="${C.sky}" stroke="${C.cream}" stroke-width=".28"/>`, Math.cos(d.a) * 40, px, py, n(d.s * (1 - q * .6))); }).join(''); };
+  $('drops').innerHTML = sp(LEAP - .04, 90, 1170, 1) + sp(LAND, 800, 1175, .7);
+  move('title', 540, 215, -4 + Math.sin(t * 2.4), ease.pop(seg(t, 5.9, 6.35)));
+};
+draw(0);
+</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "name": "rickshaw-art",
+  "owner": { "name": "Md Arifuzzaman", "url": "https://github.com/arif481" },
+  "metadata": { "description": "Bangladeshi rickshaw painting, drawn in code", "version": "0.1.0" },
+  "plugins": [
+    {
+      "name": "rickshaw-art",
+      "source": "./",
+      "description": "Draws posters, cards, web pages and short animated films in the style of Bangladeshi rickshaw painting.",
+      "version": "0.1.0",
+      "author": { "name": "Md Arifuzzaman" },
+      "category": "design",
+      "keywords": ["rickshaw-art", "bangladesh", "svg", "animation", "folk-art"]
+    }
+  ]
+}

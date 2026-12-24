@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Rickshaw-art picture</title>
+<link rel="stylesheet" href="lib/fonts.css">
+<body style="margin:0">
+<script src="lib/rickshaw.js"></script>
+<script>
+const { C, at, rot } = Rk, W = 1200, H = 1600;
+let s = '';
+
+/* 1. ground: fill every bit of it. rays, a sun, a band of water or grass */
+s += at(Rk.rays(1300, 26, C.teal, '#0b7c86'), W / 2, 800);
+s += at(Rk.sun(420), W / 2, 820);
+s += Rk.band(0, W, 1200, H, C.blue, C.sky);
+
+/* 2. the hero: one large subject, drawn for this picture */
+
+/* 3. its companions, in mirrored pairs */
+s += Rk.both(at(Rk.bird('parrot'), -540, 0, 0.8)).replace(/^/, `<g transform="translate(${W / 2} 1040)">`) + '</g>';
+s += at(Rk.lotus(150), W / 2, 1400);
+
+/* 4. the name, painted large. The word is content: use the reader's language */
+s += Rk.letters('নাম', { x: W / 2, y: 380, size: 280, top: C.red, bot: C.gold, w: 1000 });
+
+/* 5. the frame goes on last */
+s += Rk.frame(W, H, 62);
+
+Rk.mount(W, H, s, 'Say here what the picture shows');
+</script>
+</body>
+</html>

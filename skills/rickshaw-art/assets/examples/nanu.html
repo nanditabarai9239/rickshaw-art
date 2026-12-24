@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="bn"><meta charset="utf-8"><title>Birthday card for Nanu</title><link rel="stylesheet" href="../lib/fonts.css"><body style="margin:0"><script src="../lib/rickshaw.js"></script><script>
+/* A grandmother holds up her cat like a trophy; the cat is not sorry about anything. 1200 x 1600 */
+const { C, at, both } = Rk, W = 1200, H = 1600;
+let s = at(Rk.rays(1300, 28, C.pink, '#f56fa0'), 600, 720) + at(Rk.sun(400), 600, 700);
+s += Rk.band(0, W, 1300, H, C.green, C.lemon, { depth: 60 });
+s += both(at(Rk.palm(420), -470, 0)).replace(/^/, '<g transform="translate(600 1330)">') + '</g>';
+/* her arms come round the cat, so they go on after it */
+const her = { id: 'nanu', old: true, hairStyle: 'bun', flowers: false, glasses: true, bindi: false, mood: 'happy', face: { open: .95, look: [0, .3], mouth: .7 }, skin: 'honey', sari: '#fffaf0', sariLite: '#d9cdea', blouse: C.red, blouseLite: C.pink, trim: C.red };
+s += at(Rk.figure('girl', { ...her, left: false, right: false }), 600, 545, 1.12);
+s += at(Rk.cat(), 600, 990, 1.14);
+const arm = (q) => Rk.arm([600 + q * 150, 830], [600 + q * 96, 1242], { who: 'girl', e: [600 + q * 262, 1100], skin: 'honey', sleeve: C.red, sleeveLite: C.pink });
+s += arm(-1) + arm(1) + Rk.openHand([504, 1242], 'girl', 12, 0, -1, { skin: 'honey' }) + Rk.openHand([696, 1242], 'girl', 168, 0, 1, { skin: 'honey' });
+s += Rk.band(0, W, 1392, H, C.dark, C.leaf, { up: true, depth: 70, seed: 8 });
+s += [[190, 1420, 105], [1010, 1420, 105], [372, 1478, 80], [828, 1478, 80]].map(([x, y, r]) => at(Rk.lotus(r), x, y)).join('');
+s += Rk.letters('শুভ জন্মদিন', { x: 600, y: 268, size: 178, top: C.red, bot: C.gold, ew: .07 }) + Rk.letters('নানু', { x: 600, y: 1484, size: 116, top: C.leaf, bot: C.lemon, ew: .07 });
+s += Rk.frame(W, H, 62, { base: C.blue });
+Rk.mount(W, H, s, 'A smiling grandmother in a white and red sari holds a smug orange cat wearing marigolds. It says happy birthday, Nanu, in Bengali.');
+</script></body></html>

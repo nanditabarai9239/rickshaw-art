@@ -1,0 +1,8 @@
+_work/
+node_modules/
+*.wav
+*.mp4
+!docs/**/*.mp4
+skills/rickshaw-art/assets/examples/bakery/bakery.html
+skills/rickshaw-art/evals/results/
+.DS_Store

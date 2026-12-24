@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Rickshaw film</title><link rel="stylesheet" href="../lib/fonts.css"><style>html,body{margin:0;background:#0b1030}svg{display:block}</style><body><script src="../lib/rickshaw.js"></script><script>
+/* 10 s, 1080 x 1350. A bare tin plate is painted, turns out to be a rickshaw, and rides off. window.draw(t) sets every frame. */
+const {C,at,n}=Rk, W=1080,H=1350; const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>cl((t-a)/(b-a)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, out=x=>1-Math.pow(1-x,3), back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const P=Rk.plate({text:'ঢাকা'});
+/* street: evening sky, sun, river, palms, road */
+let bg=`<rect x="-900" y="-1500" width="3000" height="4200" fill="#f0567f"/>`+at(Rk.rays(1700,30,'#ef4f8a','#f77a5c'),540,640);
+const sun=Rk.sym([0,-250],[[138,-250,250,-138,250,0],[250,138,138,250,0,250]],60); bg+=at(Rk.scallopEdge(sun,46,18,[C.cream])+Rk.fillp(sun.d,C.red)+Rk.comb(sun,{to:[0,0],step:1.6,depth:.4,fill:C.lemon,seed:3}),540,640);
+const strip=(y,c,c2,d=70)=>{const pts=Array.from({length:190},(_,j)=>[-600+j*2280/189,y+7*Math.sin(j*.8)]);return `<path d="M${pts.map(p=>n(p[0])+' '+n(p[1])).join('L')}V2700H-600Z" fill="${c}"/>`+Rk.comb({pts},{to:m=>[m[0]+18,m[1]+d],until:.995,step:1,depth:.7,fill:c2,seed:5});};
+bg+=strip(760,C.blue,C.sky)+strip(860,C.green,C.lemon,60);
+const palm=(h)=>{let s=Rk.fillp(`M-16 0Q-4 ${-h*.5} 8 ${-h}L22 ${-h}Q14 ${-h*.5} 18 0Z`,'#5a2a14');for(let i=1;i<9;i++)s+=Rk.line(`M${n(-14+i*2.6)} ${n(-h*i/9)}L${n(19+i*.3)} ${n(-h*i/9-5)}`,C.gold,4);[-128,-98,-66,-30,8,40,74,104,132].forEach((a,i)=>s+=Rk.rot(Rk.leaf(190,30,{base:C.green,lite:C.mint}),a,14,-h));return s+Rk.dot(4,-h+14,15,C.orange)+Rk.dot(28,-h+18,15,C.gold);};
+bg+=at(palm(470),90,960)+at(palm(380),985,930,1,true)+at(palm(300),-150,960)+at(palm(300),1230,960);
+bg+=`<path d="M470 842H610L1500 2700H-420Z" fill="#3a2140"/>`+[0,1,2,3,4,5,6].map(i=>{const a=842+Math.pow(i/6,2)*1300,b=a+26+i*30,w=5+i*7;return `<path d="M${540-w} ${n(a)}H${540+w}L${540+w*1.25} ${n(b)}H${540-w*1.25}Z" fill="${C.lemon}"/>`;}).join('');
+[[-1,470],[1,610]].forEach(([q,x])=>{for(let i=0;i<9;i++){const u=Math.pow(i/8,2),X=x+q*u*620,Y=842+u*1290;bg+=at(Rk.lotus(20+u*90),X+q*(18+u*70),Y+8);}});
+const birds=at(Rk.bird('parrot'),0,0,.5);
+const S=Rk.defs+`<clipPath id="wipe"><path id="wipeP" d=""/></clipPath><clipPath id="cBirds"><circle id="cB1" cx="-120" cy="0" r="0"/><circle id="cB2" cx="120" cy="0" r="0"/></clipPath><clipPath id="cText"><rect id="cT" x="-130" y="-70" width="0" height="130"/></clipPath>
+<filter id="bare" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".16 .3 .1 0 .36  .16 .3 .1 0 .38  .16 .31 .11 0 .42  0 0 0 1 0"/></filter><clipPath id="bloom"><circle id="bl" cx="540" cy="946" r="0"/></clipPath><g id="cam"><g id="grey" filter="url(#bare)"><use href="#world"/></g><g clip-path="url(#bloom)"><g id="world"><g id="bg">${bg}</g><g id="fly1">${birds}</g><g id="fly2">${birds}</g><g id="rk"><g id="body"></g></g></g></g><use id="top" href="#plateG" transform="translate(540 945.8) scale(.98)"/></g>
+<g id="ring" opacity="0">${Rk.letters('টুং টাং!',{x:0,y:0,size:138,font:'RkAtma',top:C.red,bot:C.gold,edge:C.cream,shade:C.ink,ew:.075})}</g>
+<g id="end" opacity="0">${Rk.letters('Rickshaw',{x:540,y:268,size:196,font:'RkAtma',top:C.red,bot:C.gold,edge:C.cream,shade:C.ink,ew:.07})}</g>`;
+document.body.insertAdjacentHTML('beforeend',`<svg id="art" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${S}</svg>`);
+const $=i=>document.getElementById(i), body=$('body');
+const plateG=P.tin+`<g>${Rk.studs(-226,226,-70,22.6,3.4)}${Rk.studs(-220,220,70,22,3.4)}</g><g clip-path="url(#wipe)">${P.ground}</g><g clip-path="url(#cBirds)">${P.birds}</g><g id="ht">${P.heart}</g><g clip-path="url(#cText)">${P.text}</g>`;
+/* the rickshaw is drawn once; wheels, tassels and hood are moved by attribute */
+body.innerHTML=Rk.rickshaw({board:'রূপসী বাংলা',plate:`<g id="plateG">${plateG}</g>`});
+window.SECONDS=10;
+window.draw=t=>{
+  /* paint */
+  const g=io(seg(t,.5,1.75)), rows=5; let d=''; for(let i=0;i<rows;i++){const u=cl(g*rows-i),y=-82+i*33; if(u>0){const x=i%2?240-u*480:-240; d+=`M${n(x)} ${y}h${n(u*480)}l${i%2?0:14} 9l${i%2?0:-10} 9l${i%2?0:12} 17h${n(-u*480-(i%2?0:16))}l${i%2?-12:0} -12l${i%2?10:0} -10Z`;}} $('wipeP').setAttribute('d',d);
+  const hs=seg(t,1.75,2.15); $('ht').setAttribute('transform',`scale(${hs<=0?0:n(back(hs)*100)/100})`);
+  const br=out(seg(t,2.2,3.5))*205; $('cB1').setAttribute('r',n(br)); $('cB2').setAttribute('r',n(br));
+  $('cT').setAttribute('width',n(io(seg(t,3.35,4.25))*280));
+  const bl=io(seg(t,4.25,5.9)); $('bl').setAttribute('r',n(bl*1500)); $('grey').style.display=bl>=1?'none':''; $('top').style.display=bl>.3?'none':'';
+  /* camera: tight on the plate, then back to the whole street */
+  const z=io(seg(t,4.6,6.3)), k0=2.12, k=Math.exp(Math.log(k0)*(1-z)), ry=1230, py=ry-290*.98; 
+  const tx=540, ty=(675)*(1-z)+(ry-600)*z+ (z)*45; const go=seg(t,7.25,9.6), e=go*go*(1.6-.6*go);
+  const rs=.98*Math.pow(.17,e), rY=ry+(862-ry)*(1-Math.pow(1-e,1.35));
+  const roll=seg(t,7.1,10), bob=roll>0&&e<1?Math.sin(t*17)*3.2*(1-e*.6):0, sway=Math.sin(t*6.5)*(z>.5?2.2:0)*(roll>0?1.5:1);
+  const fx=540, fy=py*(1-z)+612*z; $('cam').setAttribute('transform',`translate(${540} ${675}) scale(${n(k*1000)/1000}) translate(${-fx} ${n(-fy)})`);
+  $('rk').setAttribute('transform',`translate(${n(540+Math.sin(t*2.1)*8*roll*(1-e))} ${n(rY+bob*rs)}) scale(${n(rs*1000)/1000}) rotate(${n(sway*.22)})`);
+  spin(t<7.1?0:(t-7.1)*-5.2, sway);
+  /* two parrots cross the sky */
+  const fl=(i,a,x0,y0)=>{const u=seg(t,a,a+3.6),g=$('fly'+i); g.setAttribute('transform',`translate(${n(x0+u*1500)} ${n(y0-u*150+Math.sin(u*9)*16)})`); g.querySelectorAll('.flap').forEach(q=>q.setAttribute('transform',`rotate(${n(Math.sin(t*15+i)*24+8)})`));}; fl(1,6.1,-260,330); fl(2,6.6,-300,470);
+  /* bell */
+  const b=seg(t,6.45,6.75), bo=1-seg(t,7.35,7.6); $('ring').setAttribute('opacity',b>0?n(bo*10)/10:0); $('ring').setAttribute('transform',`translate(540 ${176}) rotate(${n(-5+Math.sin(t*34)*2.6*bo)}) scale(${b<=0?0:n(back(b)*100)/100})`);
+  const en=seg(t,8.55,8.95); $('end').setAttribute('opacity',en>0?1:0); $('end').setAttribute('transform',`translate(540 268) scale(${en<=0?0:n(back(en)*100)/100}) translate(-540 -268)`);
+};
+/* spokes and tassels */
+const wheels=[...body.querySelectorAll('g')].filter(q=>/translate\(-?318 -192\)/.test(q.getAttribute('transform')||'')), spokes=wheels.map(w=>[...w.querySelectorAll('path')]), tas=[...body.querySelectorAll('g')].filter(q=>/^translate\(-?\d+ -548\)/.test(q.getAttribute('transform')||''));
+function spin(a,sw){spokes.forEach(ps=>ps.forEach((p,i)=>{if(i<18){const q=i/18*6.2832+a;p.setAttribute('d',`M0 0L${n(Math.cos(q)*25)} ${n(Math.sin(q)*165)}`);}else{const q=(i-18)/16*6.2832+a;p.setAttribute('d',`M${n(Math.cos(q)*33)} ${n(Math.sin(q)*178)}L${n(Math.cos(q)*39)} ${n(Math.sin(q)*188)}`);}}));tas.forEach((g,k)=>{const x=-288+k*32;g.setAttribute('transform',`translate(${x} -548) rotate(${n(sw*4+Math.sin(k*1.7)*2+Math.sin(k*.5)*sw)})`);});}
+draw(0);
+</script></body></html>
