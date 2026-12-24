@@ -37,16 +37,20 @@ const size = (d) => {
 };
 
 async function browser() {
-  let pw;
-  for (const base of [process.cwd() + '/', SKILL + '/'])
+  /* the skill's own copy first, then the global one. The folder you happen to be in comes last, because it may be someone else's. */
+  const from = (base) => {
     try {
-      pw = createRequire(base)('playwright');
-      break;
+      return createRequire(base + '/').resolve('playwright');
     } catch {}
-  if (!pw)
+  };
+  const everywhere = () => {
     try {
-      pw = createRequire(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim() + '/')('playwright');
+      return from(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim());
     } catch {}
+  };
+  let found = from(SKILL) || everywhere();
+  if (!found && (found = from(process.cwd()))) console.error(`Using Playwright from this folder: ${found}`);
+  const pw = found && createRequire(import.meta.url)(found);
   if (!pw) die('Playwright is not installed. Run:  npm i -D playwright && npx playwright install chromium');
   try {
     return await pw.chromium.launch();

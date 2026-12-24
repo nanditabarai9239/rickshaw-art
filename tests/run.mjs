@@ -70,6 +70,12 @@ const jobs = [
     for (const [k, tag] of Object.entries(tries)) { fs.writeFileSync(`${box}/${k}.html`, `<!doctype html><title>x</title>${tag}<p>x</p>`); const r = await rk('pack', `${box}/${k}.html`, `${box}/${k}.out.html`); if (r.ok || fs.existsSync(`${box}/${k}.out.html`) || !/outside its own folder|kind of file/.test(r.text)) got.push(k + ' ' + r.text); }
     return { ok: !got.length, text: got.join(', ') };
   }],
+  ['a fake Playwright in the current folder is not used first', async () => {
+    const trap = `${TMP}/trap/node_modules/playwright`, mark = `${TMP}/trapped`;
+    fs.mkdirSync(trap, { recursive: true }); fs.writeFileSync(`${trap}/index.js`, `require('fs').writeFileSync(${JSON.stringify(mark)}, '')`);
+    const r = await new Promise((done) => execFile('node', [`${SKILL}/scripts/rk.mjs`, 'still', `${EX}/nanu.html`, `${TMP}/trap.png`], { cwd: `${TMP}/trap` }, (e, out, err) => done({ ok: !e, text: (out + err).trim() })));
+    return { ok: r.ok && !fs.existsSync(mark), text: r.text };
+  }],
   ['new never overwrites', async () => { const r = await rk('new', 'still', `${TMP}/still`); return { ok: !r.ok && r.text.includes('left it alone'), text: r.text }; }],
 ];
 /* three at a time, to be kind to small laptops */
