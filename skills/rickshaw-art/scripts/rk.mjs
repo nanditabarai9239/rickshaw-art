@@ -6,13 +6,14 @@
      node rk.mjs film  <film.html> <out.mp4>  [--seconds 12] [--fps 30] [--audio film.wav] [--size 1080x1350] [--workers 3]
      node rk.mjs pack  <page.html> <out.html>          one file with the art drawn in and the fonts inside
      node rk.mjs check <page.html>                     errors, outside requests, cut text, sideways scroll
-   Needs Node 18+, Playwright with Chromium, and ffmpeg for sheet and film. */
+   Needs Node 18+, Playwright with Chromium, and ffmpeg for sheet and film.
+   Playwright is taken from the global npm packages. To use a project's own copy, add  --playwright path/to/that/project */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execSync, spawnSync } from 'node:child_process';
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [cmd, ...rest] = process.argv.slice(2);
@@ -37,28 +38,35 @@ const size = (d) => {
 };
 
 async function browser() {
-  /* the skill's own copy first, then the global one. The folder you happen to be in comes last, because it may be someone else's. */
+  /* Only a copy that belongs to this skill or to the whole computer is loaded. The folder you happen to be in may be
+     someone else's, so a copy there is used only when --playwright names it. */
   const from = (base) => {
     try {
-      return createRequire(base + '/').resolve('playwright');
+      return createRequire(path.resolve(base) + path.sep).resolve('playwright');
     } catch {}
   };
   const everywhere = () => {
     try {
-      return from(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim());
-    } catch {}
+      return from(execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
+    } catch {
+      console.error('Could not ask npm where its global packages are.');
+    }
   };
-  let found = from(SKILL) || everywhere();
-  if (!found && (found = from(process.cwd()))) console.error(`Using Playwright from this folder: ${found}`);
-  const pw = found && createRequire(import.meta.url)(found);
-  if (!pw) die('Playwright is not installed. Run:  npm i -D playwright && npx playwright install chromium');
+  const found = opt.playwright ? from(opt.playwright) : from(SKILL) || everywhere();
+  if (!found)
+    die(
+      opt.playwright
+        ? `There is no Playwright in ${opt.playwright}`
+        : 'Playwright is not installed. Run:  npm i -g playwright && playwright install chromium\nIf your own project already has it, add:  --playwright path/to/that/project',
+    );
+  const pw = createRequire(import.meta.url)(found);
   try {
     return await pw.chromium.launch();
   } catch (e) {
     try {
       return await pw.chromium.launch({ channel: 'chrome' });
     } catch {
-      die('No browser to draw with. Run:  npx playwright install chromium\n' + e.message.split('\n')[0]);
+      die('No browser to draw with. Run:  playwright install chromium\n' + e.message.split('\n')[0]);
     }
   }
 }

@@ -26,7 +26,14 @@ In Claude Code you can also run `/plugin marketplace add nanditabarai9239/ricksh
 `/plugin install rickshaw-art@rickshaw-art`. For any other agent, copy `skills/rickshaw-art` into its skills folder.
 
 You need Node 18 or newer, [Playwright](https://playwright.dev) with Chromium to turn drawings into files, and ffmpeg
-for films.
+for films. If you do not have Playwright yet:
+
+```bash
+npm i -g playwright && playwright install chromium
+```
+
+If your project already has its own copy, add `--playwright .` to the commands. The tool never loads one from the current
+folder unasked, because that folder may hold somebody else's code.
 
 ## Ask for something
 
